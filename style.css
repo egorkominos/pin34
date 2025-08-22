@@ -1,0 +1,212 @@
+/* --- Общие стили --- */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header --- */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 15px 0;
+    position: sticky; /* Для эффекта "прилипания" */
+    top: 0;
+    z-index: 1000; /* Чтобы шапка всегда была поверх контента */
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3498db;
+    cursor: pointer; /* Показывает, что это кликабельный элемент */
+    transition: color 0.3s ease; /* Плавное изменение цвета при наведении */
+}
+
+.logo:hover {
+    color: #2980b9; /* Более темный оттенок при наведении */
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Размещаем элементы меню в ряд */
+    align-items: center; /* Выравниваем элементы меню по вертикали */
+}
+
+nav ul li {
+    margin-left: 25px; /* Отступ между пунктами меню */
+}
+
+.nav-link {
+    text-decoration: none; /* Убираем подчеркивание ссылок */
+    color: #555; /* Темный цвет текста ссылок */
+    font-weight: 500; /* Делаем текст немного жирнее */
+    transition: color 0.3s ease, transform 0.2s ease; /* Плавный переход цвета и небольшое движение */
+    cursor: pointer; /* Курсор в виде руки */
+}
+
+.nav-link:hover {
+    color: #3498db; /* Цвет при наведении */
+    transform: translateY(-2px); /* Небольшое поднятие при наведении */
+}
+
+.btn-login {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; /* Плавный переход цвета, движение и тень */
+    display: inline-block; /* Для transform */
+}
+
+.btn-login:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px); /* Небольшое поднятие при наведении */
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.5); /* Тень при наведении */
+}
+
+/* --- Main Content (Лента) --- */
+main {
+    padding-top: 30px;
+}
+
+.gallery h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: #2c3e50;
+    position: relative; /* Для псевдоэлемента ::after */
+}
+
+.gallery h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%); /* Центрируем линию */
+    width: 60px; /* Изначальная длина линии */
+    height: 3px;
+    background-color: #3498db;
+    border-radius: 2px;
+    transition: width 0.3s ease; /* Плавное изменение ширины при наведении */
+}
+
+.gallery h2:hover::after {
+    width: 100px; /* Длина линии при наведении */
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Адаптивный layout: минимум 300px на колонку */
+    gap: 30px; /* Отступы между элементами */
+}
+
+.photo-item {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden; /* Скрываем содержимое, если оно выходит за границы */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Легкая тень */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Плавные переходы */
+    display: flex;
+    flex-direction: column; /* Размещаем элементы внутри колонкой */
+}
+
+.photo-item:hover {
+    transform: translateY(-5px); /* При наведении сдвигаем вверх */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* Увеличиваем тень */
+}
+
+.photo-item img {
+    width: 100%; /* Занимает всю ширину родителя */
+    height: 200px; /* Фиксированная высота для изображений */
+    object-fit: cover; /* Масштабирование с сохранением пропорций, обрезаем лишнее */
+    display: block; /* Убираем небольшой отступ под картинкой */
+}
+
+.photo-info {
+    padding: 15px;
+    border-top: 1px solid #eee; /* Разделитель */
+    flex-grow: 1; /* Занимает все оставшееся пространство */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Размещаем элементы вверху и внизу */
+}
+
+.photo-caption {
+    margin: 0 0 10px 0; /* Отступы */
+    font-size: 16px;
+    color: #444;
+}
+
+.photo-info small {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+    display: block; /* Делаем блочным элементом, чтобы задать margin-bottom */
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-start; /* Выравниваем элементы по левому краю */
+    align-items: center;
+    margin-top: auto; /* Отталкиваем кнопки вниз */
+}
+
+.action-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-right: 15px;
+    font-size: 16px;
+    color: #777;
+    transition: color 0.3s ease, transform 0.2s ease; /* Плавные переходы */
+    padding: 5px; /* Делаем кликабельную область больше */
+}
+
+.action-button i {
+    margin-right: 5px;
+    font-size: 20px; /* Размер иконки */
+}
+
+.action-button:hover {
+    color: #3498db; /* Цвет при наведении */
+    transform: translateY(-2px); /* Сдвиг вверх */
+}
+
+.comment-button:hover {
+    color: #2ecc71; /* Цвет при наведении на кнопку комментариев */
+}
+
+.like-button:hover {
+    color: #e74c3c; /* Цвет при наведении на кнопку лайков */
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
